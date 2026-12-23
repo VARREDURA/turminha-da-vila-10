@@ -29,6 +29,7 @@ input[type=text]{width:100%;padding:13px;border-radius:14px;border:2px solid #ff
 #hud{position:relative;z-index:5;display:flex;gap:8px;padding:10px;align-items:center}
 .pill{background:rgba(255,255,255,.93);border-radius:999px;padding:7px 14px;font-weight:900;box-shadow:0 4px 12px rgba(0,0,0,.25);font-size:15px}
 #hud .sp{flex:1}
+.iconbtn.off{opacity:.45;filter:grayscale(1)}
 .iconbtn{width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.93);font-size:19px;box-shadow:0 4px 12px rgba(0,0,0,.25);cursor:pointer}
 #stage{position:relative;flex:1;overflow:hidden}
 #sceneImg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s}
@@ -97,6 +98,7 @@ small{color:#8a5a7a;font-weight:700}
    <div class="pill" id="whoPill">⭐ Beta 1</div>
    <div class="pill">🪙 <span id="coins">0</span></div>
    <div class="sp"></div>
+   <button class="iconbtn" id="talkBtn" title="Falas dos moradores: ligar/desligar" aria-pressed="true">💬</button>
    <button class="iconbtn" id="dayBtn" title="Dia/noite">🌙</button>
    <button class="iconbtn" id="missBtn" title="Missões">🎯</button>
    <button class="iconbtn" id="shopBtn" title="Lojinha">🛍️</button>
@@ -128,10 +130,11 @@ const PLACES={
  rua:{n:'Rua',img:'rua',npcs:[7],hot:[['🥐 Padaria',14,58],['🧸 Brinquedos',46,58],['🚲 Bicicleta',52,86]]}
 };
 const NPCS=['Luna','Bento','Mel','Theo','Nina','Vovó Cida','Rafa','Sofia','Bebê Tom'];
+const LINES=[['Oi! Que bom te ver na vila!','Já passou na lojinha hoje?'],['E aí! Bora brincar?','A praça tá bonita hoje, né?'],['Olá! Adorei seu visual!','Você já viu o parque?'],['Oi! Tô treinando pra ser o mais rápido da vila!','Quer ver quem chega primeiro na escola?'],['Oi oi! Você gosta de desenhar?','A escola tem um piano lindo!'],['Olá, meu bem. Já comeu alguma coisinha?','A padaria da rua tem um pãozinho ótimo.'],['E aí! Já andou de bicicleta hoje?','O parque é meu lugar favorito!'],['Oi! Que dia lindo pra passear!','Já conheceu a lojinha nova?'],['Gu-gu! 👶','✨']];
 const ITEMS=[['Vestido de princesa',60],['Tênis azul',40],['Mochila arco-íris',50],['Coroa dourada',120],['Gatinha Mia',150],['Cachorrinho Bob',150],['Bolo de morango',35],['Bicicleta rosa',200],['Ursinho Ted',45]];
 const MISSIONS=[['Visitar 4 lugares da vila','places',4,30],['Cumprimentar 3 moradores','talks',3,25],['Tocar em 6 coisinhas','taps',6,25],['Comprar 1 item na lojinha','buys',1,40],['Decorar a casinha (arrastar item)','decor',1,30],['Ver a vila à noite 🌙','night',1,20],['Juntar 200 moedinhas','coins',200,50],['Visitar todos os 7 lugares','places',7,60]];
 const COLORS=['#ff8fb5','#7fd8c9','#b79ced','#ffd166','#8ecbff','#ffab8a'];
-let S=JSON.parse(localStorage.getItem('beta1')||'null')||{avatar:0,name:'',color:0,coins:120,place:'praca',night:false,owned:[],pet:-1,prog:{},done:[],decor:{},created:false};
+let S=JSON.parse(localStorage.getItem('beta1')||'null')||{avatar:0,name:'',color:0,coins:120,place:'praca',night:false,owned:[],pet:-1,prog:{},done:[],decor:{},created:false,talk:true};
 let selAv=S.avatar,selColor=S.color;
 function save(){localStorage.setItem('beta1',JSON.stringify(S))}
 function snd(f=880){try{const c=snd.c||(snd.c=new(window.AudioContext||webkitAudioContext)());const o=c.createOscillator(),g=c.createGain();o.frequency.value=f;o.type='sine';g.gain.setValueAtTime(.12,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.35);o.connect(g).connect(c.destination);o.start();o.stop(c.currentTime+.36)}catch(e){}}
@@ -154,14 +157,14 @@ function enter(){show('game');buildNav();render()}
 function renderHud(){$('coins').textContent=S.coins;$('whoPill').textContent='⭐ '+(S.name||'Beta 1');$('whoPill').style.boxShadow='inset 0 0 0 3px '+COLORS[S.color]}
 function buildNav(){const nav=$('nav');nav.innerHTML='';Object.entries(PLACES).forEach(([k,p])=>{const b=document.createElement('button');b.innerHTML='<img src="'+ART[p.img]+'">'+p.n;b.className=k===S.place?'sel':'';b.onclick=()=>{S.place=k;snd(760);const seen=new Set(S.prog._places||[]);seen.add(k);S.prog._places=[...seen];S.prog.places=seen.size;checkMiss();save();render()};nav.appendChild(b)})}
 function render(){
- const p=PLACES[S.place];renderHud();buildNav();
+ const p=PLACES[S.place];renderHud();renderTalk();buildNav();
  $('sceneImg').src=ART[(S.night&&p.night)?p.night:p.img];
  $('dayBtn').textContent=S.night?'☀️':'🌙';
  $('avatar').src=ART['pers'+S.avatar];
  const pet=$('pet');if(S.pet>=0){pet.src=ART['item'+S.pet];$('petWrap').style.display='block'}else $('petWrap').style.display='none';
  const nl=$('npcLayer');nl.innerHTML='';
  p.npcs.forEach((ni,i)=>{if(ni===S.avatar)return;const w=document.createElement('div');w.className='char npc';w.style.left=(i===0?'6%':'72%');w.style.bottom='6%';w.title=NPCS[ni];w.innerHTML='<img src="'+ART['pers'+ni]+'">';
-  w.onclick=e=>{const b=$('bubble');b.textContent=NPCS[ni]+' 👋';b.style.display='block';clearTimeout(b._t);b._t=setTimeout(()=>b.style.display='none',1600);snd(1046);hearts(e.clientX- $('stage').getBoundingClientRect().left,e.clientY-$('stage').getBoundingClientRect().top);prog('talks')};
+  w.onclick=e=>{const b=$('bubble');if(S.talk!==false){const ls=LINES[ni];b.textContent=NPCS[ni]+': '+ls[Math.floor(Math.random()*ls.length)]}else b.textContent=NPCS[ni]+' 👋';b.style.display='block';clearTimeout(b._t);b._t=setTimeout(()=>b.style.display='none',2600);snd(1046);hearts(e.clientX- $('stage').getBoundingClientRect().left,e.clientY-$('stage').getBoundingClientRect().top);prog('talks')};
   nl.appendChild(w)});
  const hl=$('hotLayer');hl.innerHTML='';
  p.hot.forEach(h=>{const b=document.createElement('button');b.className='hot';b.textContent=h[0];b.style.left=h[1]+'%';b.style.top=h[2]+'%';
@@ -178,6 +181,8 @@ function render(){
    dl.appendChild(im)});
  }
 }
+function renderTalk(){const on=S.talk!==false;$('talkBtn').classList.toggle('off',!on);$('talkBtn').setAttribute('aria-pressed',on);$('talkBtn').textContent=on?'💬':'🔇'}
+$('talkBtn').onclick=()=>{S.talk=S.talk===false?true:false;save();renderTalk();snd(S.talk?1175:660);toast(S.talk?'💬 Falas ligadas':'🔇 Falas desligadas');if(!S.talk)$('bubble').style.display='none'};
 $('dayBtn').onclick=()=>{S.night=!S.night;snd(660);if(S.night)prog('night');save();render();toast(S.night?'🌙 Noite':'☀️ Dia')};
 function openModal(html){$('modalBody').innerHTML=html;$('modal').classList.add('on')}
 $('closeModal').onclick=()=>$('modal').classList.remove('on');
