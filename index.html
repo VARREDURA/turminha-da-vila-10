@@ -1,340 +1,240 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Turminha da Vila 10 — BR VIRTUAL 10</title>
-<meta name="description" content="Jogo original da BR VIRTUAL 10: crie seu personagem, explore a cidadezinha, faça missõezinhas e brinque na casinha.">
+<meta name="description" content="Jogo original BR VIRTUAL 10: crie seu avatar, explore a vila, decore a casinha, compre roupinhas e faça missões.">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#0b2a5b;color:#fff}
-button{font:inherit;cursor:pointer;border:0;border-radius:16px}
-.wrap{max-width:560px;margin:0 auto;padding:14px 14px 28px}
-.card{background:#123a7a;border:2px solid #2b5aa8;border-radius:22px;padding:18px;margin:14px 0;box-shadow:0 8px 24px #0006}
-h1{font-size:2rem;margin:.2em 0;text-align:center}
-h2{margin:.2em 0 .6em}
-.center{text-align:center}
-.produtora{text-align:center;letter-spacing:.18em;font-weight:800;color:#ffd94d}
-.btn{display:block;width:100%;padding:16px;margin:10px 0;background:#ffd94d;color:#17305e;font-weight:800;font-size:1.1rem}
-.btn.sec{background:#1d4e9e;color:#fff}
-.btn:active{transform:scale(.98)}
-.opcoes{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 16px}
-.opcoes button{padding:12px 16px;background:#1d4e9e;color:#fff;font-weight:700;border:3px solid transparent}
-.opcoes button.on{border-color:#ffd94d;background:#2b5aa8}
-.amostra{width:44px;height:44px;border-radius:50%;padding:0!important}
-input[type=text]{width:100%;padding:14px;border-radius:14px;border:2px solid #2b5aa8;font-size:1.1rem}
-#hud{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;background:#0e3168;border-radius:16px;padding:10px 12px;font-weight:800}
-#hud button{background:#ffd94d;color:#17305e;padding:10px 14px;font-weight:800}
-#mapa{position:relative;height:430px;border-radius:22px;overflow:hidden;margin:12px 0;background:linear-gradient(#8fd3ff 0 22%,#7ed957 22% 100%);border:3px solid #2b5aa8;touch-action:manipulation}
-.chao{position:absolute;left:0;right:0;bottom:0;height:78%}
-.rua{position:absolute;left:0;right:0;top:58%;height:56px;background:#e8d8a8}
-.predio{position:absolute;text-align:center;background:none;color:#17305e;font-weight:800;padding:4px}
-.predio .arte{font-size:64px;line-height:1;display:block;filter:drop-shadow(0 4px 4px #0005)}
-.predio .rotulo{background:#fff;border-radius:999px;padding:2px 10px;font-size:.85rem}
-#jogador{position:absolute;width:64px;height:84px;margin-left:-32px;margin-top:-70px;transition:left .45s ease,top .45s ease;z-index:5;pointer-events:none;text-align:center}
-#jogador .nome{background:#17305e;color:#fff;border-radius:999px;padding:1px 8px;font-size:.75rem;font-weight:800}
-.morador{position:absolute;width:56px;margin-left:-28px;text-align:center;background:none;z-index:4;padding:0}
-.morador .rotulo{background:#fff;color:#17305e;border-radius:999px;padding:1px 8px;font-size:.75rem;font-weight:800}
-.coletavel{position:absolute;font-size:30px;background:none;padding:6px;z-index:4;animation:flutua 1.6s ease-in-out infinite}
-@keyframes flutua{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-#setas{display:grid;grid-template-columns:64px 64px 64px;gap:8px;justify-content:center;margin:10px 0}
-#setas button{height:60px;font-size:26px;background:#1d4e9e;color:#fff;font-weight:800}
-#setas .vazio{background:transparent;cursor:default}
-.movel{width:31%;margin:1%;padding:14px 4px;background:#1d4e9e;color:#fff;font-weight:800;font-size:1rem}
-.movel .arte{font-size:44px;display:block}
-.loja-item{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#0e3168;border-radius:16px;padding:12px;margin:10px 0}
-.loja-item button{background:#ffd94d;color:#17305e;padding:12px 16px;font-weight:800}
-.loja-item button:disabled{opacity:.45}
-.missao{background:#0e3168;border-radius:14px;padding:12px;margin:8px 0}
-.missao.feita{outline:2px solid #7ed957}
-#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(90px);background:#17305e;color:#fff;border:2px solid #ffd94d;border-radius:16px;padding:14px 18px;font-weight:800;max-width:92vw;text-align:center;transition:transform .3s;z-index:50}
-#toast.mostra{transform:translateX(-50%) translateY(0)}
-.oculto{display:none!important}
-small{opacity:.85}
-</style>
-</head>
-<body>
-<div class="wrap">
-
-<!-- TELA INICIAL -->
-<section id="tela-inicial">
-  <div class="card center">
-    <p class="produtora">BR VIRTUAL 10</p>
-    <p style="font-size:72px;margin:6px 0">🏡🌳</p>
-    <h1>Turminha da Vila 10</h1>
-    <p>Crie seu personagem, explore a cidadezinha, converse com os moradores, colete estrelinhas e maçãs e complete as missõezinhas!</p>
-    <button class="btn" id="btn-jogar">▶️ Jogar</button>
-    <button class="btn sec" id="btn-criar">🎨 Criar / vestir personagem</button>
-    <p><small id="info-salvo">Nenhum progresso salvo neste aparelho ainda.</small></p>
-  </div>
-  <div class="card">
-    <h2>Como jogar</h2>
-    <p>👆 Toque no chão para andar, ou use as setinhas.<br>
-    🏠 Toque na casinha, na lojinha e nos moradores para conversar.<br>
-    ⭐🍎 Colete estrelinhas e maçãs pelo caminho.<br>
-    💾 Seu progresso fica salvo neste aparelho.</p>
-  </div>
-</section>
-
-<!-- CRIADOR -->
-<section id="tela-criador" class="oculto">
-  <div class="card">
-    <h2 class="center">🎨 Seu personagem</h2>
-    <div class="center" id="previa"></div>
-    <label><strong>Nome</strong><input type="text" id="nome" maxlength="14" placeholder="Ex.: Bento"></label>
-    <p><strong>Tom de pele</strong></p><div class="opcoes" id="op-pele"></div>
-    <p><strong>Cabelo</strong></p><div class="opcoes" id="op-cabelo"></div>
-    <p><strong>Roupa</strong></p><div class="opcoes" id="op-roupa"></div>
-    <p><strong>Chapéu</strong></p><div class="opcoes" id="op-chapeu"></div>
-    <button class="btn" id="btn-pronto">✅ Pronto, jogar!</button>
-    <button class="btn sec" id="btn-voltar-criador">⬅️ Voltar</button>
-  </div>
-</section>
-
-<!-- JOGO -->
-<section id="tela-jogo" class="oculto">
-  <div id="hud">
-    <span>🪙 <span id="hud-moedas">0</span></span>
-    <span>⭐ <span id="hud-estrelas">0</span></span>
-    <span>🍎 <span id="hud-macas">0</span></span>
-    <button id="btn-missoes">📋 Missões</button>
-    <button id="btn-salvar">💾 Salvar</button>
-  </div>
-  <div id="mapa" aria-label="Cidadezinha">
-    <div class="rua"></div>
-    <button class="predio" id="predio-casa" style="left:4%;top:16%"><span class="arte">🏠</span><span class="rotulo">Minha casinha</span></button>
-    <button class="predio" id="predio-loja" style="right:4%;top:16%"><span class="arte">🏪</span><span class="rotulo">Lojinha do Bento</span></button>
-    <button class="predio" id="predio-fonte" style="left:38%;top:34%"><span class="arte">⛲</span><span class="rotulo">Fonte</span></button>
-    <div id="coletaveis"></div>
-    <div id="moradores"></div>
-    <div id="jogador"></div>
-  </div>
-  <div id="setas">
-    <span class="vazio"></span><button data-dir="cima" aria-label="Andar para cima">⬆️</button><span class="vazio"></span>
-    <button data-dir="esquerda" aria-label="Andar para esquerda">⬅️</button>
-    <button data-dir="baixo" aria-label="Andar para baixo">⬇️</button>
-    <button data-dir="direita" aria-label="Andar para direita">➡️</button>
-  </div>
-  <div id="painel"></div>
-  <div class="card">
-    <p><small id="info-salvo-jogo"></small></p>
-    <button class="btn sec" id="btn-vestir">🎨 Vestir personagem</button>
-    <button class="btn sec" id="btn-apagar">🗑️ Apagar e recomeçar</button>
-  </div>
-</section>
-
-<p class="center"><small>Turminha da Vila 10 · Produção BR VIRTUAL 10 · Jogo 100% original</small></p>
-</div>
-<div id="toast" role="status"></div>
-
+body{margin:0;font-family:ui-rounded,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(180deg,#7ec8ff,#c9f2ff 45%,#8fe388);color:#24304d;min-height:100vh}
+body.noite{background:linear-gradient(180deg,#101736,#27306b 50%,#1d3a2e);color:#eef2ff}
+.wrap{max-width:560px;margin:0 auto;padding:12px 12px 90px}
+.prod{text-align:center;letter-spacing:.22em;font-weight:900;color:#7a4a00;text-shadow:0 1px #fff8}
+body.noite .prod{color:#ffd94d}
+h1{text-align:center;margin:.1em 0;font-size:2.2rem;color:#ff5d8f;text-shadow:2px 2px #fff,4px 4px #0002}
+.sub{text-align:center;font-weight:700;opacity:.85}
+.card{background:#ffffffee;border:3px solid #ffd1e3;border-radius:26px;padding:16px;margin:14px 0;box-shadow:0 10px 28px #0003}
+body.noite .card{background:#1c2450ee;border-color:#46539c}
+.btn{display:block;width:100%;padding:16px;margin:10px 0;background:linear-gradient(#ffd94d,#ffb703);color:#5b3a00;font-weight:900;font-size:1.15rem;border:0;border-radius:18px;box-shadow:0 4px #d98e00;cursor:pointer;font:inherit}
+.btn:active{transform:translateY(3px);box-shadow:0 1px #d98e00}
+.btn.sec{background:linear-gradient(#8ecbff,#4dabf7);color:#08305e;box-shadow:0 4px #2b7bbb}
+.btn.rosa{background:linear-gradient(#ffb3cd,#ff5d8f);color:#fff;box-shadow:0 4px #d6336c}
+input[type=text]{width:100%;padding:14px;border-radius:14px;border:3px solid #ffd1e3;font-size:1.1rem;font:inherit}
+label{font-weight:900;display:block;margin:14px 0 6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{padding:10px 14px;border-radius:999px;border:3px solid #e7e7f5;background:#fff;font-weight:800;cursor:pointer;font:inherit;color:#24304d}
+.opts button.on{border-color:#ff5d8f;background:#ffe3ee}
+.sw{width:42px;height:42px;border-radius:50%!important;padding:0!important}
+#hud{position:sticky;top:8px;z-index:30;display:flex;gap:8px;align-items:center;justify-content:space-between;background:#ffffffee;border:3px solid #ffd1e3;border-radius:18px;padding:8px 12px;font-weight:900;box-shadow:0 6px 18px #0003;color:#24304d}
+body.noite #hud{background:#1c2450ee;border-color:#46539c;color:#eef2ff}
+#hud button{border:0;border-radius:12px;padding:9px 12px;background:#ffd94d;font-weight:900;cursor:pointer;font:inherit}
+#palco{position:relative;height:480px;border-radius:26px;overflow:hidden;margin:12px 0;border:4px solid #fff;box-shadow:0 12px 30px #0004}
+.sol{position:absolute;top:18px;right:24px;font-size:52px;filter:drop-shadow(0 0 14px #ffd94d)}
+.chao{position:absolute;left:0;right:0;bottom:0;height:34%}
+.predio{position:absolute;bottom:31%;text-align:center;cursor:pointer;background:none;border:0;font:inherit}
+.predio .casa{font-size:80px;line-height:1;filter:drop-shadow(0 6px 6px #0004)}
+.predio span{display:block;background:#fff;border-radius:999px;padding:3px 12px;font-weight:900;font-size:.85rem;box-shadow:0 3px 8px #0003;color:#24304d}
+.item{position:absolute;background:none;border:0;cursor:pointer;font-size:54px;line-height:1;filter:drop-shadow(0 5px 5px #0004);padding:4px;font:inherit}
+.item small{display:block;font-size:.68rem;font-weight:900;background:#ffffffdd;border-radius:999px;padding:2px 8px;color:#24304d}
+.item:active,.predio:active{transform:scale(.94)}
+#avatarPalco{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);width:150px;pointer-events:none;filter:drop-shadow(0 8px 8px #0005);z-index:5}
+.npc{position:absolute;bottom:64px;width:92px;background:none;border:0;cursor:pointer;z-index:4;font:inherit}
+.npc small{display:block;background:#fff;border-radius:999px;font-weight:900;padding:2px 8px;color:#24304d}
+#balao{background:#fff;border:3px solid #ffd1e3;border-radius:20px;padding:14px;font-weight:700;min-height:64px;box-shadow:0 8px 20px #0002;color:#24304d}
+#balao b{color:#d6336c}
+.abas{display:flex;gap:8px;overflow-x:auto;padding:6px 2px}
+.abas button{flex:1 0 auto;padding:13px 14px;border-radius:16px;border:3px solid #ffd1e3;background:#fff;font-weight:900;cursor:pointer;font:inherit;color:#24304d}
+.abas button.on{background:#ff5d8f;color:#fff;border-color:#ff5d8f}
+.loja{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.produto{background:#fff7fb;border:3px solid #ffd1e3;border-radius:18px;padding:12px;text-align:center;color:#24304d}
+.produto .e{font-size:46px}.produto button{width:100%;padding:11px;border:0;border-radius:12px;background:#ffd94d;font-weight:900;cursor:pointer;font:inherit}
+.produto button:disabled{opacity:.45}
+.missao{display:flex;gap:10px;align-items:center;background:#fff7fb;border:3px solid #ffe3ee;border-radius:16px;padding:12px;margin:8px 0;color:#24304d;font-weight:700}
+.missao.feita{opacity:.55;text-decoration:line-through}
+.moveis{position:relative;height:300px;background:linear-gradient(#ffe8f2 0 62%,#e8b07d 62%);border-radius:20px;overflow:hidden;border:3px solid #ffd1e3}
+.movel{position:absolute;font-size:56px;cursor:grab;touch-action:none;user-select:none;filter:drop-shadow(0 5px 5px #0004)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:#24304d;color:#fff;font-weight:900;padding:14px 22px;border-radius:999px;z-index:99;transition:.3s;box-shadow:0 10px 24px #0006;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%)}
+.estrela{position:absolute;font-size:24px;animation:flutua 2.4s ease-in-out infinite;pointer-events:none}
+@keyframes flutua{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@media(max-width:420px){#palco{height:440px}.predio .casa{font-size:64px}#avatarPalco{width:126px}}
+</style></head><body><div class="wrap" id="app"></div><div class="toast" id="toast"></div>
 <script>
 "use strict";
 const $=s=>document.querySelector(s);
-const CHAVE="turminha-vila-10-v1";
 const PELES=["#ffe0bd","#f1c27d","#e0ac69","#c68642","#8d5524","#5c3a21"];
-const CABELOS=[["Castanho","#6b3f1d"],["Preto","#222222"],["Loiro","#f2d16b"],["Ruivo","#c75b26"],["Azul","#2b7de9"],["Rosa","#ef6fb0"]];
-const ROUPAS=[["Azul","#2b7de9"],["Vermelha","#e94f4f"],["Verde","#3fbf5a"],["Amarela","#f2c531"],["Roxa","#8a5cf6"],["Rosa","#ef6fb0"]];
-const CHAPEUS=[["Sem chapéu",""],["Boné 🧢","🧢"],["Chapéu 🎩","🎩"],["Coroa 👑","👑"],["Flor 🌸","🌸"]];
-const MORADORES=[
- {id:"donaflor",nome:"Dona Flor",emoji:"👵",x:18,y:66,fala:"Bom dia, vizinho! As flores da praça estão lindas hoje. 🌸"},
- {id:"seuzeca",nome:"Seu Zeca",emoji:"👴",x:78,y:64,fala:"Na minha época a vila era só mato... e já era boa! 😄"},
- {id:"bia",nome:"Bia",emoji:"👧",x:32,y:82,fala:"Você já viu as estrelinhas brilhando por aí? Pega todas! ⭐"},
- {id:"tome",nome:"Tomé",emoji:"👦",x:64,y:84,fala:"A Lojinha do Bento tem um pião irado. Junta moedinha! 🪙"}];
-const LOJA=[
- {id:"piao",nome:"Pião colorido",emoji:"🌀",preco:10},
- {id:"bola",nome:"Bola da vila",emoji:"⚽",preco:15},
- {id:"lanche",nome:"Lanchinho",emoji:"🥪",preco:5},
- {id:"planta-loja",nome:"Plantinha nova",emoji:"🪴",preco:8}];
-const MISSOES=[
- {id:"falar",texto:"Converse com os 4 moradores",meta:4,premio:10},
- {id:"estrelas",texto:"Colete 5 estrelinhas ⭐",meta:5,premio:10},
- {id:"macas",texto:"Colete 3 maçãs 🍎",meta:3,premio:8},
- {id:"fonte",texto:"Visite a fonte da praça ⛲",meta:1,premio:5},
- {id:"comprar",texto:"Compre algo na Lojinha do Bento",meta:1,premio:8},
- {id:"dormir",texto:"Descanse na cama da casinha 🛏️",meta:1,premio:5}];
-const COLETAVEIS=[
- {id:"e1",tipo:"estrela",emoji:"⭐",x:12,y:52},{id:"e2",tipo:"estrela",emoji:"⭐",x:46,y:70},
- {id:"e3",tipo:"estrela",emoji:"⭐",x:86,y:50},{id:"e4",tipo:"estrela",emoji:"⭐",x:24,y:90},
- {id:"e5",tipo:"estrela",emoji:"⭐",x:72,y:92},
- {id:"m1",tipo:"maca",emoji:"🍎",x:36,y:56},{id:"m2",tipo:"maca",emoji:"🍎",x:58,y:60},
- {id:"m3",tipo:"maca",emoji:"🍎",x:90,y:80}];
-
-function estadoPadrao(){return{nome:"",pele:1,cabelo:0,roupa:0,chapeu:0,x:50,y:78,moedas:20,estrelas:0,macas:0,
- falados:[],coletados:[],compras:[],fonte:false,dormiu:false,missoesFeitas:[],salvoEm:null};}
-let S=estadoPadrao();
-try{const bruto=localStorage.getItem(CHAVE);if(bruto)S=Object.assign(estadoPadrao(),JSON.parse(bruto));}catch(e){}
-
-let toastTimer=null;
-function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("mostra");
- clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("mostra"),2800);}
-
-function avatarSVG(tam){
- const pele=PELES[S.pele],cabelo=CABELOS[S.cabelo][1],roupa=ROUPAS[S.roupa][1],chapeu=CHAPEUS[S.chapeu][1];
- return `<svg width="${tam}" height="${tam*1.25}" viewBox="0 0 80 100" aria-hidden="true">
- <rect x="24" y="52" width="32" height="34" rx="10" fill="${roupa}"/>
- <rect x="28" y="84" width="10" height="14" rx="4" fill="#33415e"/><rect x="42" y="84" width="10" height="14" rx="4" fill="#33415e"/>
- <circle cx="40" cy="34" r="20" fill="${pele}"/>
- <path d="M20 32a20 20 0 0 1 40 0l0-4a20 14 0 0 0-40 0z" fill="${cabelo}"/>
- <circle cx="33" cy="36" r="2.6" fill="#222"/><circle cx="47" cy="36" r="2.6" fill="#222"/>
- <path d="M33 45q7 6 14 0" stroke="#222" stroke-width="2.4" fill="none" stroke-linecap="round"/>
- ${chapeu?`<text x="40" y="18" font-size="24" text-anchor="middle">${chapeu}</text>`:""}
- </svg>`;
+const CABELOS=["#2b2118","#5b3a1e","#a9743f","#e8c872","#ff8fab","#7b5cff","#2ec4b6","#e63946"];
+const OLHOS=["#3a2a1a","#5b3a1e","#2b6cb0","#2f9e44","#7048e8","#868e96"];
+const ROUPAS=[["#ff5d8f","Vestido rosa"],["#4dabf7","Macacão azul"],["#ffd94d","Camiseta sol"],["#69db7c","Conjunto verde"],["#b197fc","Vestido lilás"],["#ffa94d","Blusa laranja"],["#63e6be","Pijama menta"],["#f783ac","Saia festa"]];
+const ESTILOS=["Longo","Chanel","Coque","Trança","Cacheado","Moicano"];
+const ACESS=["Nenhum","Laço 🎀","Boné 🧢","Óculos 🕶️","Coroa 👑","Flor 🌸","Fones 🎧"];
+let S=JSON.parse(localStorage.getItem("turminha2")||"null")||{nome:"",pele:1,cabelo:0,corCabelo:1,olhos:0,roupa:0,acess:0,moedas:60,local:"praca",noite:false,som:true,missoes:{},comprados:[],moveis:null,criado:false};
+let tela=S.criado?"vila":"criar";
+function salvar(){localStorage.setItem("turminha2",JSON.stringify(S))}
+function som(f){f=f||660;if(!S.som)return;try{const C=som.c||(som.c=new(window.AudioContext||window.webkitAudioContext)());const o=C.createOscillator(),g=C.createGain();o.frequency.value=f;o.type="sine";g.gain.setValueAtTime(.12,C.currentTime);g.gain.exponentialRampToValueAtTime(.001,C.currentTime+.25);o.connect(g).connect(C.destination);o.start();o.stop(C.currentTime+.25)}catch(e){}}
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("show");setTimeout(()=>e.classList.remove("show"),2600)}
+function avatarSVG(a){
+ a=a||S;const pele=PELES[a.pele],cab=CABELOS[a.corCabelo],olho=OLHOS[a.olhos],roupa=ROUPAS[a.roupa][0];let cabelo="";
+ if(a.cabelo===0)cabelo='<path d="M28 78 Q18 18 80 14 Q142 18 132 78 L138 150 Q120 162 112 140 L112 76 Q80 52 48 76 L48 140 Q40 162 22 150Z" fill="'+cab+'"/>';
+ if(a.cabelo===1)cabelo='<path d="M30 92 Q24 16 80 14 Q136 16 130 92 L118 96 Q124 52 80 46 Q36 52 42 96Z" fill="'+cab+'"/>';
+ if(a.cabelo===2)cabelo='<circle cx="80" cy="14" r="20" fill="'+cab+'"/><path d="M34 66 Q34 18 80 18 Q126 18 126 66 Q104 42 80 42 Q56 42 34 66Z" fill="'+cab+'"/>';
+ if(a.cabelo===3)cabelo='<path d="M34 66 Q34 18 80 18 Q126 18 126 66 Q104 42 80 42 Q56 42 34 66Z" fill="'+cab+'"/><path d="M122 60 q22 30 8 58 q-6 12 -18 4 q12-30 2-56Z" fill="'+cab+'"/><circle cx="116" cy="126" r="8" fill="#ff5d8f"/>';
+ if(a.cabelo===4)cabelo='<g fill="'+cab+'"><circle cx="42" cy="44" r="20"/><circle cx="66" cy="28" r="22"/><circle cx="94" cy="28" r="22"/><circle cx="118" cy="44" r="20"/><circle cx="34" cy="72" r="16"/><circle cx="126" cy="72" r="16"/></g>';
+ if(a.cabelo===5)cabelo='<path d="M66 58 Q72 2 92 6 Q104 30 96 58 Q80 44 66 58Z" fill="'+cab+'"/>';
+ let acess="";
+ if(a.acess===1)acess='<text x="108" y="36" font-size="34">🎀</text>';
+ if(a.acess===2)acess='<path d="M38 44 Q80 8 122 44 L140 50 Q80 66 22 50Z" fill="#4dabf7"/>';
+ if(a.acess===3)acess='<g fill="#24304d"><rect x="40" y="76" width="32" height="20" rx="9"/><rect x="88" y="76" width="32" height="20" rx="9"/><rect x="70" y="82" width="20" height="5"/></g>';
+ if(a.acess===4)acess='<text x="52" y="30" font-size="40">👑</text>';
+ if(a.acess===5)acess='<text x="110" y="46" font-size="30">🌸</text>';
+ if(a.acess===6)acess='<path d="M34 84 Q34 28 80 28 Q126 28 126 84" fill="none" stroke="#ff5d8f" stroke-width="10"/><rect x="22" y="78" width="24" height="36" rx="11" fill="#ff5d8f"/><rect x="114" y="78" width="24" height="36" rx="11" fill="#ff5d8f"/>';
+ return '<svg viewBox="0 0 160 220" width="100%" role="img" aria-label="avatar"><ellipse cx="80" cy="210" rx="42" ry="8" fill="#0003"/>'
+ +'<path d="M58 150 L52 202 h20 l8-34 8 34 h20 L102 150Z" fill="#5b7fb8"/>'
+ +'<ellipse cx="58" cy="206" rx="14" ry="7" fill="#ff5d8f"/><ellipse cx="102" cy="206" rx="14" ry="7" fill="#ff5d8f"/>'
+ +'<path d="M46 112 Q80 96 114 112 L124 164 Q80 180 36 164Z" fill="'+roupa+'"/>'
+ +'<path d="M46 116 Q24 140 30 162" stroke="'+pele+'" stroke-width="15" fill="none" stroke-linecap="round"/>'
+ +'<path d="M114 116 Q136 140 130 162" stroke="'+pele+'" stroke-width="15" fill="none" stroke-linecap="round"/>'
+ +'<circle cx="80" cy="72" r="46" fill="'+pele+'"/>'+cabelo
+ +'<ellipse cx="62" cy="80" rx="8" ry="11" fill="#fff"/><ellipse cx="98" cy="80" rx="8" ry="11" fill="#fff"/>'
+ +'<circle cx="62" cy="82" r="5.5" fill="'+olho+'"/><circle cx="98" cy="82" r="5.5" fill="'+olho+'"/>'
+ +'<circle cx="64" cy="79" r="2" fill="#fff"/><circle cx="100" cy="79" r="2" fill="#fff"/>'
+ +'<path d="M52 66 Q62 60 72 66 M88 66 Q98 60 108 66" stroke="#5b3a1e" stroke-width="3.5" fill="none" stroke-linecap="round"/>'
+ +'<ellipse cx="48" cy="96" rx="9" ry="6" fill="#ffb3cd"/><ellipse cx="112" cy="96" rx="9" ry="6" fill="#ffb3cd"/>'
+ +'<path d="M68 98 Q80 110 92 98" stroke="#c2255c" stroke-width="4" fill="none" stroke-linecap="round"/>'+acess+'</svg>';
 }
-function mostrar(id){["tela-inicial","tela-criador","tela-jogo"].forEach(t=>$("#"+t).classList.toggle("oculto",t!==id));window.scrollTo(0,0);}
-function infoSalvo(){
- const txt=S.salvoEm?("Progresso salvo neste aparelho em "+new Date(S.salvoEm).toLocaleString("pt-BR")+"."):"Nenhum progresso salvo neste aparelho ainda.";
- $("#info-salvo").textContent=txt;$("#info-salvo-jogo").textContent=txt;
+function npcSVG(p,c,r){return avatarSVG({pele:p,cabelo:1,corCabelo:c,olhos:0,roupa:r,acess:0})}
+const LOCAIS={
+ praca:{nome:"Praça",ceu:()=>S.noite?"linear-gradient(#1b2452,#3b4a8f)":"linear-gradient(#8fd3ff,#dff6ff)",chao:"#69db7c",itens:[["⛲","Fonte",36,46],["🌳","Árvore",2,34],["🍦","Sorvete",80,54],["🛝","Escorrega",64,26],["🦋","Borboleta",16,16]]},
+ casa:{nome:"Casinha",ceu:()=>"linear-gradient(#ffe8f2,#fff3e0)",chao:"#e8b07d",itens:[["🧊","Geladeira",2,36],["📺","TV",74,30],["🛏️","Cama",60,60],["🪞","Espelho",26,30],["🧸","Ursinho",42,64],["🚿","Banho",86,62]]},
+ loja:{nome:"Lojinha",ceu:()=>"linear-gradient(#ffe3ee,#fff0f6)",chao:"#f8c8dc",itens:[["👗","Vestidos",4,36],["👟","Sapatos",78,56],["🎒","Mochilas",40,30],["🧢","Bonés",64,32]]},
+ escola:{nome:"Escola",ceu:()=>"linear-gradient(#fff3bf,#e7f5ff)",chao:"#a9e34b",itens:[["📚","Livros",6,40],["🎨","Pintura",70,36],["🔭","Telescópio",42,56],["🎹","Piano",80,62]]},
+ parque:{nome:"Parque",ceu:()=>S.noite?"linear-gradient(#1b2452,#3b4a8f)":"linear-gradient(#a5d8ff,#e7f5ff)",chao:"#51cf66",itens:[["🎠","Carrossel",34,30],["⚽","Bola",78,64],["🪁","Pipa",8,18],["🐶","Cachorrinho",58,66],["🌻","Flores",2,62]]}
+};
+const NPCS={
+ praca:[["Bento",2,3,1,4,"Oi! A fonte da praça guarda moedinhas para quem ajuda a vila. 🪙"],["Luna",0,4,4,76,"Você viu as borboletas hoje? Elas adoram flores. 🦋"]],
+ casa:[["Vovó Cida",3,7,5,76,"Casinha arrumada, coração tranquilo, meu bem. 🏠"]],
+ loja:[["Tia Rosa",1,6,0,76,"Chegaram roupinhas novas! Escolhe uma ali embaixo. 👗"]],
+ escola:[["Prof. Theo",4,0,3,76,"Hoje tem pintura e música na escola! 🎨"]],
+ parque:[["Milo",5,5,6,6,"Bora jogar bola? Quem faz gol ganha moedinha! ⚽"]]
+};
+const MISSOES=[["sorvete","Tomar um sorvete na praça 🍦",10],["tv","Assistir TV na casinha 📺",10],["livro","Ler um livro na escola 📚",15],["bola","Jogar bola no parque ⚽",15],["roupa","Comprar na lojinha 👗",20],["fonte","Fazer um desejo na fonte ⛲",10],["pintura","Pintar um quadro 🎨",15],["cama","Descansar na caminha 🛏️",10]];
+const PRODUTOS=[["👗","Vestido festa",40,"roupa",7],["🧢","Boné azul",25,"acess",2],["👑","Coroa real",60,"acess",4],["🎧","Fones rosa",45,"acess",6],["🕶️","Óculos sol",30,"acess",3],["🎀","Laço gigante",20,"acess",1]];
+let balao="Toque nos lugares, itens e pessoas para brincar! ✨";
+function fala(t){balao=t;const b=$("#balao");if(b)b.innerHTML=t}
+function ganhar(n,msg){S.moedas+=n;som(880);salvar();toast(msg||("+"+n+" moedinhas 🪙"));render()}
+function missao(id){const m=MISSOES.find(x=>x[0]===id);if(m&&!S.missoes[id]){S.missoes[id]=true;setTimeout(()=>ganhar(m[2],"Missão feita! +"+m[2]+" 🪙"),350)}}
+const ACOES={
+ "Fonte":()=>{fala("<b>Fonte dos desejos:</b> você jogou uma moedinha e fez um desejo. Plim! ✨");som(990);missao("fonte")},
+ "Sorvete":()=>{fala("<b>Sorvete:</b> morango com granulado! Que delícia geladinha. 🍦");som(760);missao("sorvete")},
+ "Árvore":()=>fala("<b>Árvore:</b> um passarinho fez ninho aqui em cima. 🐦"),
+ "Escorrega":()=>{fala("<b>Escorrega:</b> uhuuu! De novo, de novo! 🛝");som(520)},
+ "Borboleta":()=>fala("<b>Borboleta:</b> ela pousou no seu nariz. Que fofa! 🦋"),
+ "Geladeira":()=>{fala("<b>Geladeira:</b> suco de laranja e um sanduichinho. 🧃");som(600)},
+ "TV":()=>{fala("<b>TV:</b> desenho da Turminha passando! 📺");som(700);missao("tv")},
+ "Cama":()=>{fala("<b>Caminha:</b> soninho gostoso... Zzz. 🛏️");som(440);missao("cama")},
+ "Espelho":()=>fala("<b>Espelho:</b> uau, que avatar lindo! Quer mudar o visual? Toque em ✏️ Visual."),
+ "Ursinho":()=>fala("<b>Ursinho:</b> abraço apertado! 🧸"),
+ "Banho":()=>{fala("<b>Banho:</b> espuma, patinho e muita água. 🦆");som(820)},
+ "Vestidos":()=>fala("<b>Vestidos:</b> escolha um na lojinha aqui embaixo! 👗"),
+ "Sapatos":()=>fala("<b>Sapatos:</b> tênis que pisca quando anda! 👟"),
+ "Mochilas":()=>fala("<b>Mochilas:</b> tem de unicórnio, foguete e dinossauro. 🎒"),
+ "Bonés":()=>fala("<b>Bonés:</b> o azul combina com tudo. 🧢"),
+ "Livros":()=>{fala("<b>Livros:</b> história de dragão bonzinho. 📚");missao("livro")},
+ "Pintura":()=>{fala("<b>Pintura:</b> obra de arte pronta para a geladeira! 🎨");som(900);missao("pintura")},
+ "Telescópio":()=>fala("<b>Telescópio:</b> dá para ver a Lua de pertinho. 🌙"),
+ "Piano":()=>{fala("<b>Piano:</b> dó, ré, mi, fá! 🎹");som(523);setTimeout(()=>som(587),180);setTimeout(()=>som(659),360)},
+ "Carrossel":()=>{fala("<b>Carrossel:</b> gira, gira, cavalinho! 🎠");som(680)},
+ "Bola":()=>{fala("<b>Bola:</b> GOOOL! A torcida vai ao delírio! ⚽");som(1046);missao("bola")},
+ "Pipa":()=>fala("<b>Pipa:</b> voando alto no céu azul. 🪁"),
+ "Cachorrinho":()=>{fala("<b>Cachorrinho:</b> au au! Ele quer brincar. 🐶");som(500)},
+ "Flores":()=>fala("<b>Flores:</b> girassóis sorrindo para o sol. 🌻")
+};
+function optsHTML(campo,valores,cores){
+ return '<div class="opts">'+valores.map((v,i)=>cores
+  ?'<button class="sw '+(S[campo]===i?"on":"")+'" style="background:'+v+'" aria-label="cor '+(i+1)+'" onclick="mudar(\''+campo+'\','+i+')"></button>'
+  :'<button class="'+(S[campo]===i?"on":"")+'" onclick="mudar(\''+campo+'\','+i+')">'+v+'</button>').join("")+"</div>";
 }
-function salvar(avisar){
- S.salvoEm=Date.now();
- try{localStorage.setItem(CHAVE,JSON.stringify(S));}catch(e){}
- infoSalvo();if(avisar)toast("💾 Progresso salvo às "+new Date(S.salvoEm).toLocaleTimeString("pt-BR"));
+window.mudar=(campo,i)=>{S[campo]=i;som(700);salvar();render()};
+window.irPara=l=>{S.local=l;som(600);salvar();fala("Você chegou: <b>"+LOCAIS[l].nome+"</b>! Toque nos itens para brincar.");render()};
+window.tocarItem=n=>{if(ACOES[n])ACOES[n]()};
+window.falarNPC=(nome,txt)=>{fala("<b>"+nome+":</b> "+txt);som(740)};
+window.alternarNoite=()=>{S.noite=!S.noite;salvar();render()};
+window.alternarSom=()=>{S.som=!S.som;salvar();render();if(S.som)som(880)};
+window.comprar=i=>{const p=PRODUTOS[i];if(S.comprados.includes(i)){S[p[3]]=p[4];salvar();render();toast("Usando: "+p[1]);return}
+ if(S.moedas<p[2]){toast("Faltam moedinhas! Faça missões 🪙");return}
+ S.moedas-=p[2];S.comprados.push(i);S[p[3]]=p[4];salvar();som(990);toast("Comprou "+p[1]+"! 🎉");missao("roupa");render()};
+window.salvarAgora=()=>{salvar();toast("Progresso salvo! 💾 "+new Date().toLocaleTimeString("pt-BR"))};
+window.recomecar=()=>{if(confirm("Apagar tudo e recomeçar?")){localStorage.removeItem("turminha2");location.reload()}};
+window.entrar=()=>{const n=($("#nome")||{}).value;if(n&&n.trim())S.nome=n.trim().slice(0,16);if(!S.nome)S.nome="Amiguinho";S.criado=true;salvar();tela="vila";som(880);render()};
+window.editarVisual=()=>{tela="criar";render()};
+function telaCriar(){
+ return '<div class="prod">BR VIRTUAL 10 APRESENTA</div><h1>Turminha da Vila 10</h1><p class="sub">Crie seu avatar fofo do seu jeitinho! ✨</p>'
+ +'<div class="card"><div style="width:190px;margin:0 auto">'+avatarSVG()+'</div>'
+ +'<label>Seu nome na vila</label><input type="text" id="nome" maxlength="16" placeholder="Ex.: Bia" value="'+(S.nome||"")+'">'
+ +'<label>Tom de pele</label>'+optsHTML("pele",PELES,true)
+ +'<label>Estilo do cabelo</label>'+optsHTML("cabelo",ESTILOS)
+ +'<label>Cor do cabelo</label>'+optsHTML("corCabelo",CABELOS,true)
+ +'<label>Cor dos olhos</label>'+optsHTML("olhos",OLHOS,true)
+ +'<label>Roupinha</label>'+optsHTML("roupa",ROUPAS.map(r=>r[1]))
+ +'<label>Acessório</label>'+optsHTML("acess",ACESS)
+ +'<button class="btn rosa" onclick="entrar()">▶ Entrar na vila!</button></div>';
 }
-function progressoMissao(id){
- if(id==="falar")return Math.min(S.falados.length,4);
- if(id==="estrelas")return Math.min(S.estrelas,5);
- if(id==="macas")return Math.min(S.macas,3);
- if(id==="fonte")return S.fonte?1:0;
- if(id==="comprar")return S.compras.length?1:0;
- if(id==="dormir")return S.dormiu?1:0;
- return 0;
+function palcoHTML(){
+ const L=LOCAIS[S.local];
+ let h='<div id="palco" style="background:'+L.ceu()+'"><div class="sol">'+(S.noite?"🌙":"☀️")+'</div>';
+ if(S.noite)h+='<span class="estrela" style="top:30px;left:40px">⭐</span><span class="estrela" style="top:70px;left:130px">✨</span><span class="estrela" style="top:24px;left:230px">⭐</span>';
+ else h+='<span class="estrela" style="top:36px;left:36px">☁️</span><span class="estrela" style="top:64px;left:150px">☁️</span>';
+ if(S.local==="praca"){
+  h+='<button class="predio" style="left:2%" onclick="irPara(\'casa\')"><div class="casa">🏠</div><span>Casinha</span></button>';
+  h+='<button class="predio" style="left:36%" onclick="irPara(\'loja\')"><div class="casa">🏪</div><span>Lojinha</span></button>';
+  h+='<button class="predio" style="right:2%" onclick="irPara(\'escola\')"><div class="casa">🏫</div><span>Escola</span></button>';
+ }
+ h+='<div class="chao" style="background:'+L.chao+'"></div>';
+ L.itens.forEach(it=>{h+='<button class="item" style="left:'+it[2]+'%;top:'+it[3]+'%" onclick="tocarItem(\''+it[1]+'\')">'+it[0]+'<small>'+it[1]+'</small></button>'});
+ (NPCS[S.local]||[]).forEach(n=>{h+='<button class="npc" style="left:'+n[4]+'%" onclick="falarNPC(\''+n[0]+'\',\''+n[5].replace(/'/g,"")+'\')">'+npcSVG(n[1],n[2],n[3])+'<small>'+n[0]+'</small></button>'});
+ h+='<div id="avatarPalco">'+avatarSVG()+'</div></div>';
+ return h;
 }
-function checarMissoes(){
- MISSOES.forEach(m=>{
-  if(!S.missoesFeitas.includes(m.id)&&progressoMissao(m.id)>=m.meta){
-   S.missoesFeitas.push(m.id);S.moedas+=m.premio;
-   toast("🏆 Missão completa: "+m.texto+" +"+m.premio+" moedinhas!");
-  }});
+function telaVila(){
+ document.body.classList.toggle("noite",S.noite);
+ let h='<div class="prod">BR VIRTUAL 10</div><h1 style="font-size:1.7rem">Turminha da Vila 10</h1>';
+ h+='<div id="hud"><span>🪙 '+S.moedas+'</span><span>'+(S.nome||"Amiguinho")+'</span><span><button onclick="alternarNoite()">'+(S.noite?"☀️ Dia":"🌙 Noite")+'</button> <button onclick="alternarSom()">'+(S.som?"🔊":"🔇")+'</button></span></div>';
+ h+='<div class="abas">'+Object.keys(LOCAIS).map(k=>'<button class="'+(S.local===k?"on":"")+'" onclick="irPara(\''+k+'\')">'+LOCAIS[k].nome+'</button>').join("")+'</div>';
+ h+=palcoHTML();
+ h+='<div id="balao">'+balao+'</div>';
+ if(S.local==="casa"){
+  h+='<div class="card"><h2>🛋️ Decore sua casinha</h2><p>Arraste os móveis para onde quiser!</p><div class="moveis" id="moveis"></div></div>';
+ }
+ if(S.local==="loja"){
+  h+='<div class="card"><h2>👗 Lojinha da Tia Rosa</h2><div class="loja">'
+   +PRODUTOS.map((p,i)=>{const tem=S.comprados.includes(i);return '<div class="produto"><div class="e">'+p[0]+'</div><b>'+p[1]+'</b><br>'+(tem?"✅ Seu":p[2]+" 🪙")+'<button onclick="comprar('+i+')" '+( !tem&&S.moedas<p[2]?"disabled":"")+'>'+(tem?"Usar":"Comprar")+'</button></div>'}).join("")
+   +'</div></div>';
+ }
+ h+='<div class="card"><h2>⭐ Missões da vila</h2>'
+  +MISSOES.map(m=>'<div class="missao '+(S.missoes[m[0]]?"feita":"")+'"><span>'+(S.missoes[m[0]]?"✅":"⬜")+'</span><span style="flex:1">'+m[1]+'</span><b>+'+m[2]+' 🪙</b></div>').join("")
+  +'</div>';
+ h+='<button class="btn sec" onclick="editarVisual()">✏️ Mudar visual do avatar</button>';
+ h+='<button class="btn" onclick="salvarAgora()">💾 Salvar agora</button>';
+ h+='<button class="btn sec" onclick="recomecar()">🔄 Apagar e recomeçar</button>';
+ h+='<p class="sub">Jogo original BR VIRTUAL 10 • progresso salvo neste aparelho</p>';
+ return h;
 }
-function desenharHUD(){$("#hud-moedas").textContent=S.moedas;$("#hud-estrelas").textContent=S.estrelas;$("#hud-macas").textContent=S.macas;}
-function desenharJogador(){
- const j=$("#jogador");j.style.left=S.x+"%";j.style.top=S.y+"%";
- j.innerHTML=avatarSVG(56)+`<div class="nome">${(S.nome||"Você").replace(/[<>&"]/g,"")}</div>`;
+function montarMoveis(){
+ const box=$("#moveis");if(!box)return;
+ const padrao=[["🛋️",6,52],["🛏️",58,50],["📺",36,14],["🪴",84,56],["🧸",22,66],["🪑",70,18]];
+ if(!S.moveis)S.moveis=padrao.map(m=>({e:m[0],x:m[1],y:m[2]}));
+ box.innerHTML=S.moveis.map((m,i)=>'<div class="movel" data-i="'+i+'" style="left:'+m.x+'%;top:'+m.y+'%">'+m.e+'</div>').join("");
+ box.querySelectorAll(".movel").forEach(el=>{
+  el.addEventListener("pointerdown",ev=>{el.setPointerCapture(ev.pointerId);const r=box.getBoundingClientRect();
+   const move=e=>{const x=Math.max(0,Math.min(88,(e.clientX-r.left)/r.width*100-6));const y=Math.max(0,Math.min(78,(e.clientY-r.top)/r.height*100-10));el.style.left=x+"%";el.style.top=y+"%";S.moveis[+el.dataset.i].x=x;S.moveis[+el.dataset.i].y=y};
+   const up=()=>{salvar();el.removeEventListener("pointermove",move);el.removeEventListener("pointerup",up);som(700)};
+   el.addEventListener("pointermove",move);el.addEventListener("pointerup",up);});
+ });
 }
-function desenharMapa(){
- $("#moradores").innerHTML=MORADORES.map(m=>
-  `<button class="morador" data-morador="${m.id}" style="left:${m.x}%;top:${m.y}%" aria-label="Conversar com ${m.nome}">
-   <span style="font-size:44px;display:block">${m.emoji}</span><span class="rotulo">${m.nome}</span></button>`).join("");
- $("#coletaveis").innerHTML=COLETAVEIS.filter(c=>!S.coletados.includes(c.id)).map(c=>
-  `<button class="coletavel" data-coletavel="${c.id}" style="left:${c.x}%;top:${c.y}%" aria-label="Coletar">${c.emoji}</button>`).join("");
- document.querySelectorAll("[data-morador]").forEach(b=>b.addEventListener("click",ev=>{ev.stopPropagation();falar(b.dataset.morador);}));
- document.querySelectorAll("[data-coletavel]").forEach(b=>b.addEventListener("click",ev=>{ev.stopPropagation();coletar(b.dataset.coletavel);}));
- desenharJogador();desenharHUD();
+function render(){
+ document.body.classList.toggle("noite",S.noite&&tela==="vila");
+ $("#app").innerHTML=tela==="criar"?telaCriar():telaVila();
+ montarMoveis();
 }
-function painel(html){$("#painel").innerHTML=`<div class="card">${html}</div>`;
- $("#painel").scrollIntoView({behavior:"smooth",block:"nearest"});}
-function falar(id){
- const m=MORADORES.find(x=>x.id===id);if(!m)return;
- S.x=m.x;S.y=Math.min(94,m.y+12);
- if(!S.falados.includes(id))S.falados.push(id);
- checarMissoes();desenharMapa();salvar(false);
- painel(`<h2>${m.emoji} ${m.nome}</h2><p style="font-size:1.15rem">“${m.fala}”</p>
- <p><small>Moradores conhecidos: ${S.falados.length} de 4</small></p>`);
-}
-function coletar(id){
- const c=COLETAVEIS.find(x=>x.id===id);if(!c||S.coletados.includes(id))return;
- S.coletados.push(id);S.x=c.x;S.y=Math.min(94,c.y+8);
- if(c.tipo==="estrela"){S.estrelas++;toast("⭐ Estrelinha coletada! ("+S.estrelas+")");}
- else{S.macas++;toast("🍎 Maçã coletada! ("+S.macas+")");}
- checarMissoes();desenharMapa();salvar(false);
-}
-function abrirCasa(){
- S.x=16;S.y=52;desenharJogador();
- painel(`<h2>🏠 Minha casinha</h2><p>Toque nos móveis para brincar:</p>
- <div>
-  <button class="movel" data-movel="cama"><span class="arte">🛏️</span>Cama</button>
-  <button class="movel" data-movel="geladeira"><span class="arte">🧊</span>Geladeira</button>
-  <button class="movel" data-movel="tv"><span class="arte">📺</span>TV</button>
-  <button class="movel" data-movel="planta"><span class="arte">🪴</span>Planta</button>
-  <button class="movel" data-movel="sofa"><span class="arte">🛋️</span>Sofá</button>
-  <button class="movel" data-movel="espelho"><span class="arte">🪞</span>Espelho</button>
- </div><p id="casa-msg">Bem-vindo(a) em casa, ${(S.nome||"vizinho").replace(/[<>&"]/g,"")}!</p>`);
- const msgs={cama:"😴 Zzz... você descansou e acordou novinho em folha!",
-  geladeira:"🧊 Tem suco geladinho e um pudim esperando. Nhac!",
-  tv:"📺 Passando desenho da Turminha da Vila. Que legal!",
-  planta:"🪴 Você regou a plantinha. Ela agradece balançando as folhas.",
-  sofa:"🛋️ Sofá macio... perfeito para descansar as pernas.",
-  espelho:"🪞 Olha só esse visual! Arrasou no look de hoje."};
- document.querySelectorAll("[data-movel]").forEach(b=>b.addEventListener("click",()=>{
-  $("#casa-msg").textContent=msgs[b.dataset.movel];
-  if(b.dataset.movel==="cama"){S.dormiu=true;checarMissoes();desenharHUD();salvar(false);}
- }));
-}
-function abrirLoja(){
- S.x=84;S.y=52;desenharJogador();
- const itens=LOJA.map(i=>{const tem=S.compras.includes(i.id);
-  return `<div class="loja-item"><span style="font-size:1.1rem">${i.emoji} <strong>${i.nome}</strong><br><small>${i.preco} moedinhas</small></span>
-  <button data-comprar="${i.id}" ${tem?"disabled":""}>${tem?"✅ Seu":"Comprar"}</button></div>`;}).join("");
- painel(`<h2>🏪 Lojinha do Bento</h2><p>“Oi! Tenho <strong>${S.moedas} moedinhas</strong> aí no seu bolso. Escolhe aí!” — Bento 🧢</p>${itens}`);
- document.querySelectorAll("[data-comprar]").forEach(b=>b.addEventListener("click",()=>{
-  const item=LOJA.find(i=>i.id===b.dataset.comprar);
-  if(S.moedas<item.preco){toast("🪙 Faltam moedinhas! Complete missõezinhas para ganhar mais.");return;}
-  S.moedas-=item.preco;S.compras.push(item.id);checarMissoes();desenharHUD();salvar(false);
-  toast(item.emoji+" Você comprou: "+item.nome+"!");abrirLoja();
- }));
-}
-function abrirFonte(){
- S.x=50;S.y=66;S.fonte=true;checarMissoes();desenharMapa();salvar(false);
- painel(`<h2>⛲ Fonte da praça</h2><p style="font-size:1.15rem">💦 Splish splash! A água está fresquinha e você fez um pedido para a fonte. Que ele se realize!</p>`);
-}
-function abrirMissoes(){
- painel(`<h2>📋 Missõezinhas</h2>`+MISSOES.map(m=>{
-  const feita=S.missoesFeitas.includes(m.id),p=progressoMissao(m.id);
-  return `<div class="missao ${feita?"feita":""}">${feita?"🏆":"⬜"} <strong>${m.texto}</strong><br>
-  <small>Progresso: ${p}/${m.meta} · Prêmio: ${m.premio} moedinhas${feita?" · completa!":""}</small></div>`;}).join(""));
-}
-function mover(dx,dy){
- S.x=Math.max(6,Math.min(94,S.x+dx));S.y=Math.max(38,Math.min(94,S.y+dy));
- desenharJogador();salvar(false);
-}
-
-/* Criador */
-function montarOpcoes(id,lista,atual,aoEscolher,amostra){
- const el=$(id);
- el.innerHTML=lista.map((op,i)=>{
-  const rotulo=Array.isArray(op)?op[0]:op,cor=Array.isArray(op)?op[1]:op;
-  return amostra?`<button class="amostra ${i===atual?"on":""}" data-i="${i}" style="background:${cor}" aria-label="${rotulo}"></button>`
-   :`<button class="${i===atual?"on":""}" data-i="${i}">${rotulo}</button>`;}).join("");
- el.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{aoEscolher(Number(b.dataset.i));montarCriador();}));
-}
-function montarCriador(){
- $("#nome").value=S.nome;$("#previa").innerHTML=avatarSVG(110);
- montarOpcoes("#op-pele",PELES,S.pele,i=>S.pele=i,true);
- montarOpcoes("#op-cabelo",CABELOS,S.cabelo,i=>S.cabelo=i,false);
- montarOpcoes("#op-roupa",ROUPAS,S.roupa,i=>S.roupa=i,false);
- montarOpcoes("#op-chapeu",CHAPEUS,S.chapeu,i=>S.chapeu=i,false);
-}
-$("#nome").addEventListener("input",e=>{S.nome=e.target.value.trim();});
-function entrarJogo(){mostrar("tela-jogo");desenharMapa();infoSalvo();}
-
-/* Ligações */
-$("#btn-jogar").addEventListener("click",entrarJogo);
-$("#btn-criar").addEventListener("click",()=>{montarCriador();mostrar("tela-criador");});
-$("#btn-vestir").addEventListener("click",()=>{montarCriador();mostrar("tela-criador");});
-$("#btn-voltar-criador").addEventListener("click",()=>mostrar("tela-inicial"));
-$("#btn-pronto").addEventListener("click",()=>{S.nome=$("#nome").value.trim();salvar(false);entrarJogo();toast("🎉 Personagem pronto! Bom jogo, "+(S.nome||"vizinho")+"!");});
-$("#predio-casa").addEventListener("click",ev=>{ev.stopPropagation();abrirCasa();});
-$("#predio-loja").addEventListener("click",ev=>{ev.stopPropagation();abrirLoja();});
-$("#predio-fonte").addEventListener("click",ev=>{ev.stopPropagation();abrirFonte();});
-$("#btn-missoes").addEventListener("click",abrirMissoes);
-$("#btn-salvar").addEventListener("click",()=>salvar(true));
-$("#btn-apagar").addEventListener("click",()=>{
- if(confirm("Apagar todo o progresso e recomeçar do zero?")){
-  S=estadoPadrao();try{localStorage.removeItem(CHAVE);}catch(e){}
-  $("#painel").innerHTML="";desenharMapa();infoSalvo();toast("🗑️ Tudo apagado. Recomeçando do zero!");
- }});
-document.querySelectorAll("#setas button[data-dir]").forEach(b=>b.addEventListener("click",()=>{
- const d=b.dataset.dir;
- if(d==="cima")mover(0,-8);if(d==="baixo")mover(0,8);
- if(d==="esquerda")mover(-8,0);if(d==="direita")mover(8,0);
-}));
-$("#mapa").addEventListener("click",ev=>{
- const r=$("#mapa").getBoundingClientRect();
- S.x=Math.max(6,Math.min(94,(ev.clientX-r.left)/r.width*100));
- S.y=Math.max(38,Math.min(94,(ev.clientY-r.top)/r.height*100));
- desenharJogador();salvar(false);
-});
-infoSalvo();
+render();
 </script>
-</body>
-</html>
+</body></html>
